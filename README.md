@@ -68,3 +68,6 @@ cd ios && xcodebuild test -project Macropad.xcodeproj -scheme Macropad \
 - Text is typed as if the computer uses a **US keyboard layout**, so characters may come out wrong on other layouts.
 - Text can contain printable ASCII only: no accented letters or emoji.
 - A macro can be at most 2 KB.
+
+## License
+[MIT](LICENSE)
