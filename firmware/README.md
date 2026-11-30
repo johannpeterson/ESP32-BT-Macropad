@@ -9,12 +9,17 @@ pio test -e native             # protocol unit tests, run on your computer
 Upload reboots the board into its bootloader over native USB (the "1200 bps touch").
 If that fails, hold BOOT, tap RESET, release BOOT, and retry.
 
-Before real use, change `kPairingPasskey` in `include/config.h`.
+Before the first build, create your local secrets file and choose a passkey:
+```sh
+cp include/secrets.example.h include/secrets.h   # git ignores secrets.h
+```
+Without it, the build warns and uses the example passkey `123456`.
 
 ## Layout
 - `src/main.cpp`: USB keyboard, BLE service, pairing gate, BOOT-button bond reset.
 - `lib/macro_protocol/`: framing, payload validation and the US keymap. It has no Arduino dependencies.
-- `include/config.h`: name, passkey, UUIDs and timing.
+- `include/config.h`: name, UUIDs, LED and timing.
+- `include/secrets.h`: the pairing passkey. It is git-ignored; `secrets.example.h` is the template.
 
 ## Status LED
 The onboard RGB LED glows dimly. Set its brightness and pin in `config.h`. If it stays

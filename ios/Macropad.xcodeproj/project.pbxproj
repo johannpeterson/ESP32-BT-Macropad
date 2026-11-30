@@ -48,6 +48,7 @@
 		80D3EF725A01D670D27AC795 /* MacropadTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = MacropadTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		8E72B44D06E91C1B2405D354 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
 		9466CC3128EFE47BEDDF158D /* MacroEncoderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacroEncoderTests.swift; sourceTree = "<group>"; };
+		97E8B2BAEEC04ADD97FAC8BE /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
 		ADB20C67BD8418E343534F3F /* Macropad.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Macropad.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		BAD8C48E168DA63438610D10 /* MacropadLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacropadLink.swift; sourceTree = "<group>"; };
 		CA59C78A1CE24D558F2ABDE7 /* ButtonEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ButtonEditorView.swift; sourceTree = "<group>"; };
@@ -108,6 +109,15 @@
 			path = Protocol;
 			sourceTree = "<group>";
 		};
+		7BC2777D0F7C1C025E604945 /* ios */ = {
+			isa = PBXGroup;
+			children = (
+				97E8B2BAEEC04ADD97FAC8BE /* Signing.xcconfig */,
+			);
+			name = ios;
+			path = .;
+			sourceTree = "<group>";
+		};
 		8F4205A12F800B8B5CEB6236 /* Bluetooth */ = {
 			isa = PBXGroup;
 			children = (
@@ -130,6 +140,7 @@
 		F12E375861A5CB96DC350D2D = {
 			isa = PBXGroup;
 			children = (
+				7BC2777D0F7C1C025E604945 /* ios */,
 				138436360FF4F1B8EC4C79FA /* Macropad */,
 				17DE50A426BCA1DAE76C8ADD /* MacropadTests */,
 				03573C582A8005674286ADD8 /* Products */,
@@ -304,6 +315,7 @@
 		};
 		A4EE68FFBA4A86D50E03C9C8 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 97E8B2BAEEC04ADD97FAC8BE /* Signing.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
@@ -338,7 +350,6 @@
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = dwarf;
-				DEVELOPMENT_TEAM = "";
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
@@ -369,6 +380,7 @@
 		};
 		CA83CC5A44A4FD27D2783098 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 97E8B2BAEEC04ADD97FAC8BE /* Signing.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
@@ -403,7 +415,6 @@
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				DEVELOPMENT_TEAM = "";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;

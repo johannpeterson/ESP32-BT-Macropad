@@ -7,8 +7,10 @@ or after changing `project.yml`, run `xcodegen` in this folder.
 ## Run on your iPhone
 Bluetooth doesn't work in the Simulator, so you need a real device.
 1. `open Macropad.xcodeproj`
-2. Under Macropad target → Signing & Capabilities: choose your Team. If Xcode
-   says the identifier is taken, change the Bundle Identifier (`com.example.btmacropad`).
+2. Set your Apple team. Either put it in `Local.xcconfig`, which git ignores:
+   `echo 'DEVELOPMENT_TEAM = YOURTEAMID' > Local.xcconfig`, then run `xcodegen`,
+   or choose it under Macropad target → Signing & Capabilities (`xcodegen` resets that).
+   If Xcode says the identifier is taken, change `PRODUCT_BUNDLE_IDENTIFIER` in `project.yml`.
 3. Plug in the iPhone, select it as the run destination, then press Run (⌘R).
    The first time, you'll need to enable Developer Mode on the phone
    (Settings → Privacy & Security) and trust the developer certificate

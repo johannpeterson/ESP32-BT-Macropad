@@ -7,9 +7,11 @@ options:
 settings:
   base:
     SWIFT_VERSION: "6.0"
-    # Apple developer team (Personal Team). Change if building under another account.
-    DEVELOPMENT_TEAM: ""
     CODE_SIGN_STYLE: Automatic
+# DEVELOPMENT_TEAM comes from Signing.xcconfig → Local.xcconfig (git-ignored).
+configFiles:
+  Debug: Signing.xcconfig
+  Release: Signing.xcconfig
 targets:
   Macropad:
     type: application
@@ -34,7 +36,7 @@ targets:
           - UIInterfaceOrientationLandscapeRight
     settings:
       base:
-        # Registered to the team above for on-device signing.
+        # Change if Xcode says this ID is taken by another team.
         PRODUCT_BUNDLE_IDENTIFIER: com.example.btmacropad
         TARGETED_DEVICE_FAMILY: "1,2"
   MacropadTests:

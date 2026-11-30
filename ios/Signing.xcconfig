@@ -1,0 +1,5 @@
+// Shared signing settings. Your own team ID goes in Local.xcconfig (git-ignored):
+//   echo 'DEVELOPMENT_TEAM = YOURTEAMID' > ios/Local.xcconfig
+// Find the ID in Xcode → Settings → Accounts, or pick a team in the Signing tab.
+DEVELOPMENT_TEAM =
+#include? "Local.xcconfig"

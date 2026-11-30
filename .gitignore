@@ -10,3 +10,7 @@ ios/build/
 ios/DerivedData/
 xcuserdata/
 *.xcuserstate
+
+# Local secrets and personal settings
+firmware/include/secrets.h
+ios/Local.xcconfig

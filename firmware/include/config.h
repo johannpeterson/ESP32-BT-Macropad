@@ -6,9 +6,14 @@
 // Name shown in the iPhone's Bluetooth list and the app's scanner.
 #define MACROPAD_BLE_NAME "BT Macropad"
 
-// Passkey the iPhone asks for when pairing. CHANGE THIS before real use:
-// anyone who knows it can pair while the pairing window is open.
-constexpr uint32_t kPairingPasskey = 123456;
+// The pairing passkey lives in secrets.h, which git ignores. Create it with:
+//   cp include/secrets.example.h include/secrets.h
+#if __has_include("secrets.h")
+#include "secrets.h"
+#else
+#warning "include/secrets.h missing: using the insecure example passkey 123456"
+#include "secrets.example.h"
+#endif
 
 // New phones can pair only while the pairing window is open: always when no
 // phone is bonded yet, or for this long after a BOOT-button long press.
