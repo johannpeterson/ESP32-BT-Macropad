@@ -1,0 +1,12 @@
+.DS_Store
+.claude/settings.local.json
+
+# PlatformIO
+firmware/.pio/
+firmware/.vscode/
+
+# Xcode
+ios/build/
+ios/DerivedData/
+xcuserdata/
+*.xcuserstate
