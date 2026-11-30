@@ -17,7 +17,7 @@ Buttons can type text, press keys such as Enter, Tab, the arrows or F1–F24, an
 - **Paired and encrypted.** The board accepts commands only from a phone that has paired with it using a passkey. New phones are refused unless you open a pairing window with the BOOT button.
 - **Validated before typing.** The board checks the whole macro first, so a corrupted message never produces partial output.
 - **Status LED.** The onboard RGB LED glows dimly: green when connected, cyan while typing, blinking blue when ready to pair.
-- **Backup.** Export all screens and buttons as a readable JSON file, and import them later. [`examples/sample-backup.json`](examples/sample-backup.json) has four ready-made screens: Windows, Mac, Text & Editing, and Terminal.
+- **Backup.** Export all screens and buttons as a readable JSON file, and import them later. [`examples/sample-backup.json`](examples/sample-backup.json) has four ready-made screens: Windows, Mac, Text & Editing, and Terminal. [`examples/templates/`](examples/templates) has one-screen templates to edit in a text editor and import.
 
 ## Hardware
 An **ESP32-S3** board, for example an ESP32-S3-DevKitC-1. The S3 is needed because it has both native USB, so it can act as a keyboard, and Bluetooth LE. The original ESP32, the S2, the C3 and the C6 can't do both.
@@ -59,7 +59,7 @@ Get [`examples/sample-backup.json`](examples/sample-backup.json) onto the phone,
 | [`DESIGN.md`](DESIGN.md) | Design decisions and the BLE protocol |
 | [`firmware/`](firmware) | ESP32-S3 firmware (Arduino on PlatformIO, NimBLE, TinyUSB HID) |
 | [`ios/`](ios) | iPhone app (SwiftUI, CoreBluetooth, SwiftData) |
-| [`examples/`](examples) | Sample backup file to import into the app |
+| [`examples/`](examples) | Sample backup and editable screen templates to import into the app |
 
 ## Tests
 ```sh

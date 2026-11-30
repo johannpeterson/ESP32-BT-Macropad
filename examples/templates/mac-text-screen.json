@@ -1,0 +1,25 @@
+{
+  "format": "bt-macropad-backup",
+  "version": 1,
+  "exportedAt": "2026-11-29T12:00:00Z",
+  "screens": [
+    {
+      "name": "Mac Text",
+      "platform": "mac",
+      "buttons": [
+        {"label": "Email", "color": "blue", "steps": [{"type": "text", "text": "you@example.com"}]},
+        {"label": "Work Email", "color": "blue", "steps": [{"type": "text", "text": "you@work.example.com"}]},
+        {"label": "Name", "color": "teal", "steps": [{"type": "text", "text": "Your Name"}]},
+        {"label": "Phone", "color": "teal", "steps": [{"type": "text", "text": "555-0100"}]},
+        {"label": "Address", "color": "green", "steps": [{"type": "text", "text": "123 Main Street, Springfield"}]},
+        {"label": "Thanks", "color": "green", "steps": [{"type": "text", "text": "Thanks for your help!"}]},
+        {"label": "Regards", "color": "yellow", "steps": [{"type": "text", "text": "Best regards,"}]},
+        {"label": "On it", "color": "yellow", "steps": [{"type": "text", "text": "Got it, I'll take care of it today."}]},
+        {"label": "Meeting", "color": "orange", "steps": [{"type": "text", "text": "Does tomorrow at 10am work for a quick call?"}]},
+        {"label": "Link", "color": "orange", "steps": [{"type": "text", "text": "https://example.com"}]},
+        {"label": "Lorem", "color": "purple", "steps": [{"type": "text", "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."}]},
+        {"label": "Date", "color": "gray", "steps": [{"type": "text", "text": "YYYY-MM-DD"}]}
+      ]
+    }
+  ]
+}

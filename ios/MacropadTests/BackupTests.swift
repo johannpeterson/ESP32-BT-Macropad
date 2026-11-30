@@ -87,6 +87,18 @@ struct BackupTests {
     #expect(Platform.windows.summarize(snip.steps) == "Win+Shift+S")
   }
 
+  /// examples/templates/*.json must stay importable.
+  @Test(arguments: ["mac", "windows"]) func templatesImport(platform: String) throws {
+    let url = URL(filePath: #filePath)
+      .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+      .appending(path: "examples/templates/\(platform)-text-screen.json")
+    let backup = try Backup.decode(Data(contentsOf: url))
+    #expect(backup.screens.count == 1)
+    #expect(backup.screens[0].platform.rawValue == platform)
+    #expect(backup.buttonCount == 12)
+    #expect(backup.screens[0].buttons.allSatisfy { $0.label.count <= 20 })
+  }
+
   @Test func rejectsBadFiles() {
     #expect(throws: Backup.BackupError.self) { try Backup.decode(Data("{}".utf8)) }
     #expect(throws: Backup.BackupError.self) { try Backup.decode(Data("not json".utf8)) }
