@@ -39,6 +39,7 @@ targets:
         # Change if Xcode says this ID is taken by another team.
         PRODUCT_BUNDLE_IDENTIFIER: com.example.btmacropad
         TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon  # drawn by Tools/make-icon.swift
   MacropadTests:
     type: bundle.unit-test
     platform: iOS

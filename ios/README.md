@@ -30,5 +30,7 @@ Bluetooth doesn't work in the Simulator, so you need a real device.
 - `Macropad/Views/`: `RootView` (swipeable screens and toolbar), `ScreenPage` (button grid and
   drag-to-reorder), `ButtonEditorView` (label, color, steps, chord picker),
   `ScreenSettingsView` and `LogView`
+- `Tools/make-icon.swift`: draws the app icon into `Assets.xcassets`
+  (run `swift Tools/make-icon.swift` after editing it)
 - `Macropad/Model/Backup.swift`: the JSON backup format, validation and restore. Export and
   import are in the ••• menu.

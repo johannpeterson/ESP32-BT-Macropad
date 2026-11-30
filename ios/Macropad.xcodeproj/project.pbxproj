@@ -11,6 +11,7 @@
 		1E31E12272C7F9ABCA6C7A4C /* ButtonEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA59C78A1CE24D558F2ABDE7 /* ButtonEditorView.swift */; };
 		34A8F0D05E0425FD051D9147 /* MacroEncoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E2F11001948605DCE704FE7 /* MacroEncoder.swift */; };
 		3E82FA4AC63855B84CACA777 /* ScreenPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 574AC0C806E0543B2DA63389 /* ScreenPage.swift */; };
+		4085814EA65F11F228247D7C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AC491C7DCF1959094C815C19 /* Assets.xcassets */; };
 		4288A93A1DD449899505448E /* ModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1207E8D9089CAF30125D05F5 /* ModelTests.swift */; };
 		4E3D6F29B87EFE9023E7B4AE /* MacroEncoderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9466CC3128EFE47BEDDF158D /* MacroEncoderTests.swift */; };
 		505C82AB0A6AFD8E7C2C7AA4 /* KeyCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E9FFD5A0711408B96C2158F /* KeyCatalog.swift */; };
@@ -49,6 +50,7 @@
 		8E72B44D06E91C1B2405D354 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
 		9466CC3128EFE47BEDDF158D /* MacroEncoderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacroEncoderTests.swift; sourceTree = "<group>"; };
 		97E8B2BAEEC04ADD97FAC8BE /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
+		AC491C7DCF1959094C815C19 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		ADB20C67BD8418E343534F3F /* Macropad.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Macropad.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		BAD8C48E168DA63438610D10 /* MacropadLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacropadLink.swift; sourceTree = "<group>"; };
 		CA59C78A1CE24D558F2ABDE7 /* ButtonEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ButtonEditorView.swift; sourceTree = "<group>"; };
@@ -69,6 +71,7 @@
 		138436360FF4F1B8EC4C79FA /* Macropad */ = {
 			isa = PBXGroup;
 			children = (
+				AC491C7DCF1959094C815C19 /* Assets.xcassets */,
 				3433DFEEF7C91769E714362C /* Info.plist */,
 				1EE1BA749A2688471A16BF22 /* MacropadApp.swift */,
 				8F4205A12F800B8B5CEB6236 /* Bluetooth */,
@@ -155,6 +158,7 @@
 			buildConfigurationList = 019C07F6E7AD9AA25314DE06 /* Build configuration list for PBXNativeTarget "Macropad" */;
 			buildPhases = (
 				C5462423408DA97C93C7A9B1 /* Sources */,
+				02643C2542E7115C22D5986F /* Resources */,
 			);
 			buildRules = (
 			);
@@ -223,6 +227,17 @@
 			);
 		};
 /* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		02643C2542E7115C22D5986F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4085814EA65F11F228247D7C /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		C5462423408DA97C93C7A9B1 /* Sources */ = {
