@@ -67,6 +67,26 @@ struct BackupTests {
     #expect(json.contains(#""usage" : 41"#))
   }
 
+  /// examples/sample-backup.json must stay importable.
+  @Test func sampleBackupImports() throws {
+    let url = URL(filePath: #filePath)
+      .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+      .appending(path: "examples/sample-backup.json")
+    let backup = try Backup.decode(Data(contentsOf: url))
+    #expect(backup.screens.map(\.name) == ["Windows", "Mac", "Text & Editing", "Terminal"])
+
+    let context = try makeContext()
+    try backup.restore(into: context, replacingExisting: true)
+    let restored = try screens(context)
+    #expect(restored.count == 4)
+    #expect(try context.fetchCount(FetchDescriptor<MacroButton>()) == backup.buttonCount)
+
+    let lineEnd = try #require(restored[3].sortedButtons.first { $0.label == "Line End" })
+    #expect(Platform.mac.summarize(lineEnd.steps) == "⌃E")
+    let snip = try #require(restored[0].sortedButtons.first { $0.label == "Snip" })
+    #expect(Platform.windows.summarize(snip.steps) == "Win+Shift+S")
+  }
+
   @Test func rejectsBadFiles() {
     #expect(throws: Backup.BackupError.self) { try Backup.decode(Data("{}".utf8)) }
     #expect(throws: Backup.BackupError.self) { try Backup.decode(Data("not json".utf8)) }

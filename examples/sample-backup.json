@@ -1,0 +1,568 @@
+{
+  "format": "bt-macropad-backup",
+  "version": 1,
+  "exportedAt": "2026-11-29T12:00:00Z",
+  "screens": [
+    {
+      "name": "Windows",
+      "platform": "windows",
+      "buttons": [
+        {
+          "label": "Copy",
+          "color": "blue",
+          "steps": [
+            {
+              "type": "key",
+              "modifiers": [
+                "ctrl"
+              ],
+              "usage": 6
+            }
+          ]
+        },
+        {
+          "label": "Paste",
+          "color": "blue",
+          "steps": [
+            {
+              "type": "key",
+              "modifiers": [
+                "ctrl"
+              ],
+              "usage": 25
+            }
+          ]
+        },
+        {
+          "label": "Undo",
+          "color": "gray",
+          "steps": [
+            {
+              "type": "key",
+              "modifiers": [
+                "ctrl"
+              ],
+              "usage": 29
+            }
+          ]
+        },
+        {
+          "label": "Redo",
+          "color": "gray",
+          "steps": [
+            {
+              "type": "key",
+              "modifiers": [
+                "ctrl"
+              ],
+              "usage": 28
+            }
+          ]
+        },
+        {
+          "label": "Switch App",
+          "color": "teal",
+          "steps": [
+            {
+              "type": "key",
+              "modifiers": [
+                "alt"
+              ],
+              "usage": 43
+            }
+          ]
+        },
+        {
+          "label": "Desktop",
+          "color": "teal",
+          "steps": [
+            {
+              "type": "key",
+              "modifiers": [
+                "gui"
+              ],
+              "usage": 7
+            }
+          ]
+        },
+        {
+          "label": "Run",
+          "color": "teal",
+          "steps": [
+            {
+              "type": "key",
+              "modifiers": [
+                "gui"
+              ],
+              "usage": 21
+            }
+          ]
+        },
+        {
+          "label": "Snip",
+          "color": "purple",
+          "steps": [
+            {
+              "type": "key",
+              "modifiers": [
+                "gui",
+                "shift"
+              ],
+              "usage": 22
+            }
+          ]
+        },
+        {
+          "label": "Task Mgr",
+          "color": "orange",
+          "steps": [
+            {
+              "type": "key",
+              "modifiers": [
+                "ctrl",
+                "shift"
+              ],
+              "usage": 41
+            }
+          ]
+        },
+        {
+          "label": "Close",
+          "color": "orange",
+          "steps": [
+            {
+              "type": "key",
+              "modifiers": [
+                "alt"
+              ],
+              "usage": 61
+            }
+          ]
+        },
+        {
+          "label": "Lock",
+          "color": "red",
+          "steps": [
+            {
+              "type": "key",
+              "modifiers": [
+                "gui"
+              ],
+              "usage": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Mac",
+      "platform": "mac",
+      "buttons": [
+        {
+          "label": "Copy",
+          "color": "blue",
+          "steps": [
+            {
+              "type": "key",
+              "modifiers": [
+                "gui"
+              ],
+              "usage": 6
+            }
+          ]
+        },
+        {
+          "label": "Paste",
+          "color": "blue",
+          "steps": [
+            {
+              "type": "key",
+              "modifiers": [
+                "gui"
+              ],
+              "usage": 25
+            }
+          ]
+        },
+        {
+          "label": "Undo",
+          "color": "gray",
+          "steps": [
+            {
+              "type": "key",
+              "modifiers": [
+                "gui"
+              ],
+              "usage": 29
+            }
+          ]
+        },
+        {
+          "label": "Redo",
+          "color": "gray",
+          "steps": [
+            {
+              "type": "key",
+              "modifiers": [
+                "shift",
+                "gui"
+              ],
+              "usage": 29
+            }
+          ]
+        },
+        {
+          "label": "Switch App",
+          "color": "teal",
+          "steps": [
+            {
+              "type": "key",
+              "modifiers": [
+                "gui"
+              ],
+              "usage": 43
+            }
+          ]
+        },
+        {
+          "label": "Spotlight",
+          "color": "teal",
+          "steps": [
+            {
+              "type": "key",
+              "modifiers": [
+                "gui"
+              ],
+              "usage": 44
+            }
+          ]
+        },
+        {
+          "label": "Screenshot",
+          "color": "purple",
+          "steps": [
+            {
+              "type": "key",
+              "modifiers": [
+                "shift",
+                "gui"
+              ],
+              "usage": 33
+            }
+          ]
+        },
+        {
+          "label": "Quit App",
+          "color": "orange",
+          "steps": [
+            {
+              "type": "key",
+              "modifiers": [
+                "gui"
+              ],
+              "usage": 20
+            }
+          ]
+        },
+        {
+          "label": "Force Quit",
+          "color": "orange",
+          "steps": [
+            {
+              "type": "key",
+              "modifiers": [
+                "alt",
+                "gui"
+              ],
+              "usage": 41
+            }
+          ]
+        },
+        {
+          "label": "Lock",
+          "color": "red",
+          "steps": [
+            {
+              "type": "key",
+              "modifiers": [
+                "ctrl",
+                "gui"
+              ],
+              "usage": 20
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Text & Editing",
+      "platform": "windows",
+      "buttons": [
+        {
+          "label": "Greeting",
+          "color": "green",
+          "steps": [
+            {
+              "type": "text",
+              "text": "Hi there,"
+            },
+            {
+              "type": "key",
+              "modifiers": [],
+              "usage": 40
+            },
+            {
+              "type": "key",
+              "modifiers": [],
+              "usage": 40
+            }
+          ]
+        },
+        {
+          "label": "Sign-off",
+          "color": "green",
+          "steps": [
+            {
+              "type": "key",
+              "modifiers": [],
+              "usage": 40
+            },
+            {
+              "type": "text",
+              "text": "Best regards,"
+            },
+            {
+              "type": "key",
+              "modifiers": [],
+              "usage": 40
+            }
+          ]
+        },
+        {
+          "label": "Email",
+          "color": "yellow",
+          "steps": [
+            {
+              "type": "text",
+              "text": "me@example.com"
+            }
+          ]
+        },
+        {
+          "label": "Lorem",
+          "color": "yellow",
+          "steps": [
+            {
+              "type": "text",
+              "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+            }
+          ]
+        },
+        {
+          "label": "Select Line",
+          "color": "purple",
+          "steps": [
+            {
+              "type": "key",
+              "modifiers": [],
+              "usage": 74
+            },
+            {
+              "type": "key",
+              "modifiers": [
+                "shift"
+              ],
+              "usage": 77
+            }
+          ]
+        },
+        {
+          "label": "Dup Line",
+          "color": "purple",
+          "steps": [
+            {
+              "type": "key",
+              "modifiers": [],
+              "usage": 74
+            },
+            {
+              "type": "key",
+              "modifiers": [
+                "shift"
+              ],
+              "usage": 77
+            },
+            {
+              "type": "key",
+              "modifiers": [
+                "ctrl"
+              ],
+              "usage": 6
+            },
+            {
+              "type": "key",
+              "modifiers": [],
+              "usage": 77
+            },
+            {
+              "type": "key",
+              "modifiers": [],
+              "usage": 40
+            },
+            {
+              "type": "key",
+              "modifiers": [
+                "ctrl"
+              ],
+              "usage": 25
+            }
+          ]
+        },
+        {
+          "label": "Find",
+          "color": "pink",
+          "steps": [
+            {
+              "type": "key",
+              "modifiers": [
+                "ctrl"
+              ],
+              "usage": 9
+            }
+          ]
+        },
+        {
+          "label": "Save",
+          "color": "pink",
+          "steps": [
+            {
+              "type": "key",
+              "modifiers": [
+                "ctrl"
+              ],
+              "usage": 22
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Terminal",
+      "platform": "mac",
+      "buttons": [
+        {
+          "label": "git status",
+          "color": "gray",
+          "steps": [
+            {
+              "type": "text",
+              "text": "git status"
+            },
+            {
+              "type": "key",
+              "modifiers": [],
+              "usage": 40
+            }
+          ]
+        },
+        {
+          "label": "git pull",
+          "color": "gray",
+          "steps": [
+            {
+              "type": "text",
+              "text": "git pull"
+            },
+            {
+              "type": "key",
+              "modifiers": [],
+              "usage": 40
+            }
+          ]
+        },
+        {
+          "label": "git log",
+          "color": "gray",
+          "steps": [
+            {
+              "type": "text",
+              "text": "git log --oneline -15"
+            },
+            {
+              "type": "key",
+              "modifiers": [],
+              "usage": 40
+            }
+          ]
+        },
+        {
+          "label": "Clear",
+          "color": "teal",
+          "steps": [
+            {
+              "type": "key",
+              "modifiers": [
+                "ctrl"
+              ],
+              "usage": 15
+            }
+          ]
+        },
+        {
+          "label": "Interrupt",
+          "color": "red",
+          "steps": [
+            {
+              "type": "key",
+              "modifiers": [
+                "ctrl"
+              ],
+              "usage": 6
+            }
+          ]
+        },
+        {
+          "label": "Home",
+          "color": "blue",
+          "steps": [
+            {
+              "type": "text",
+              "text": "cd ~"
+            },
+            {
+              "type": "key",
+              "modifiers": [],
+              "usage": 40
+            }
+          ]
+        },
+        {
+          "label": "Line Start",
+          "color": "purple",
+          "steps": [
+            {
+              "type": "key",
+              "modifiers": [
+                "ctrl"
+              ],
+              "usage": 4
+            }
+          ]
+        },
+        {
+          "label": "Line End",
+          "color": "purple",
+          "steps": [
+            {
+              "type": "key",
+              "modifiers": [
+                "ctrl"
+              ],
+              "usage": 8
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
