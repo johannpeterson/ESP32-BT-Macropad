@@ -16,6 +16,9 @@ struct RootView: View {
   @State private var sendingID: UUID?
   @State private var successCount = 0
   @State private var errorCount = 0
+  @State private var showImporter = false
+  @State private var pendingImport: Backup?
+  @State private var importError: String?
 
   private var currentScreen: MacroScreen? {
     screens.first { $0.uuid == selection } ?? screens.first
@@ -70,6 +73,23 @@ struct RootView: View {
       }
     }
     .sheet(isPresented: $showLog) { LogView() }
+    .fileImporter(isPresented: $showImporter, allowedContentTypes: [.json]) { result in
+      loadBackup(result)
+    }
+    .confirmationDialog(
+      importSummary, isPresented: .init(get: { pendingImport != nil }, set: { if !$0 { pendingImport = nil } }),
+      titleVisibility: .visible
+    ) {
+      Button("Add to My Screens") { restore(replacing: false) }
+      Button("Replace All Screens", role: .destructive) { restore(replacing: true) }
+    } message: {
+      Text("“Replace” deletes your current screens and buttons.")
+    }
+    .alert("Import Failed", isPresented: .init(get: { importError != nil }, set: { if !$0 { importError = nil } })) {
+      Button("OK") {}
+    } message: {
+      Text(importError ?? "")
+    }
     .sensoryFeedback(.success, trigger: successCount)
     .sensoryFeedback(.error, trigger: errorCount)
   }
@@ -105,6 +125,14 @@ struct RootView: View {
           Button("Screen Settings…", systemImage: "slider.horizontal.3") {
             screenEditor = .existing(screen)
           }
+        }
+        Divider()
+        ShareLink(item: Backup(screens: screens),
+                  preview: SharePreview("Macropad Backup")) {
+          Label("Export Backup…", systemImage: "square.and.arrow.up")
+        }
+        Button("Import Backup…", systemImage: "square.and.arrow.down") {
+          showImporter = true
         }
         Divider()
         Button("Connection Log", systemImage: "antenna.radiowaves.left.and.right") {
@@ -152,6 +180,36 @@ struct RootView: View {
         errorCount += 1
         show(Banner(text: "Failed: \(reason)", isError: true))
       }
+    }
+  }
+
+  private var importSummary: String {
+    guard let b = pendingImport else { return "" }
+    let s = b.screens.count == 1 ? "screen" : "screens"
+    let n = b.buttonCount == 1 ? "button" : "buttons"
+    return "Import \(b.screens.count) \(s) with \(b.buttonCount) \(n)?"
+  }
+
+  private func loadBackup(_ result: Result<URL, Error>) {
+    do {
+      let url = try result.get()
+      let scoped = url.startAccessingSecurityScopedResource()
+      defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+      pendingImport = try Backup.decode(Data(contentsOf: url))
+    } catch {
+      importError = error.localizedDescription
+    }
+  }
+
+  private func restore(replacing: Bool) {
+    guard let backup = pendingImport else { return }
+    pendingImport = nil
+    do {
+      let first = try backup.restore(into: context, replacingExisting: replacing)
+      selection = first?.uuid ?? selection
+      show(Banner(text: "Imported \(backup.screens.count) screen(s)", isError: false))
+    } catch {
+      importError = error.localizedDescription
     }
   }
 

@@ -16,6 +16,8 @@
 		505C82AB0A6AFD8E7C2C7AA4 /* KeyCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E9FFD5A0711408B96C2158F /* KeyCatalog.swift */; };
 		65DF0E475F5B4FA67ECA7ACD /* MacropadLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAD8C48E168DA63438610D10 /* MacropadLink.swift */; };
 		7B4F82557B53F5669C6BBC66 /* Platform.swift in Sources */ = {isa = PBXBuildFile; fileRef = 425BC51F6131F5DC809C924A /* Platform.swift */; };
+		85AE002F1D32E1F9553CC7C2 /* Backup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B4A592856FEC4EB4735BA5B /* Backup.swift */; };
+		A8117032E100E9A5F19D0AFB /* BackupTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5963FE22DC24FCF1E6C3E6E /* BackupTests.swift */; };
 		A8D6FF410BE2772B12492964 /* ScreenSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49FFF5208F80031A4E4875E9 /* ScreenSettingsView.swift */; };
 		AA4134B28491B5A7BB8D7470 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E72B44D06E91C1B2405D354 /* RootView.swift */; };
 		CEA920A14BAE2A47EC3EEAEE /* Keys.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E2F076A544E9DD35EB0BEE1 /* Keys.swift */; };
@@ -34,6 +36,7 @@
 
 /* Begin PBXFileReference section */
 		1207E8D9089CAF30125D05F5 /* ModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelTests.swift; sourceTree = "<group>"; };
+		1B4A592856FEC4EB4735BA5B /* Backup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Backup.swift; sourceTree = "<group>"; };
 		1E2F076A544E9DD35EB0BEE1 /* Keys.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Keys.swift; sourceTree = "<group>"; };
 		1EE1BA749A2688471A16BF22 /* MacropadApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacropadApp.swift; sourceTree = "<group>"; };
 		3433DFEEF7C91769E714362C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
@@ -48,6 +51,7 @@
 		ADB20C67BD8418E343534F3F /* Macropad.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Macropad.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		BAD8C48E168DA63438610D10 /* MacropadLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacropadLink.swift; sourceTree = "<group>"; };
 		CA59C78A1CE24D558F2ABDE7 /* ButtonEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ButtonEditorView.swift; sourceTree = "<group>"; };
+		D5963FE22DC24FCF1E6C3E6E /* BackupTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackupTests.swift; sourceTree = "<group>"; };
 		E602B520AC281921501B99A3 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -77,6 +81,7 @@
 		17DE50A426BCA1DAE76C8ADD /* MacropadTests */ = {
 			isa = PBXGroup;
 			children = (
+				D5963FE22DC24FCF1E6C3E6E /* BackupTests.swift */,
 				9466CC3128EFE47BEDDF158D /* MacroEncoderTests.swift */,
 				1207E8D9089CAF30125D05F5 /* ModelTests.swift */,
 			);
@@ -114,6 +119,7 @@
 		953C36891D0F253FA0C7EAD2 /* Model */ = {
 			isa = PBXGroup;
 			children = (
+				1B4A592856FEC4EB4735BA5B /* Backup.swift */,
 				7E9FFD5A0711408B96C2158F /* KeyCatalog.swift */,
 				E602B520AC281921501B99A3 /* Models.swift */,
 				425BC51F6131F5DC809C924A /* Platform.swift */,
@@ -212,6 +218,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				85AE002F1D32E1F9553CC7C2 /* Backup.swift in Sources */,
 				1E31E12272C7F9ABCA6C7A4C /* ButtonEditorView.swift in Sources */,
 				505C82AB0A6AFD8E7C2C7AA4 /* KeyCatalog.swift in Sources */,
 				CEA920A14BAE2A47EC3EEAEE /* Keys.swift in Sources */,
@@ -230,6 +237,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A8117032E100E9A5F19D0AFB /* BackupTests.swift in Sources */,
 				4E3D6F29B87EFE9023E7B4AE /* MacroEncoderTests.swift in Sources */,
 				4288A93A1DD449899505448E /* ModelTests.swift in Sources */,
 			);

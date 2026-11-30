@@ -51,10 +51,21 @@ Macro payload (binary, little-endian):
 ## iOS app
 - SwiftUI + CoreBluetooth, iOS 17+ (for SwiftData).
 - Main view: a grid of buttons for the current screen, swipe between screens, and a connection-status indicator.
+- Data: SwiftData. Screens hold buttons, and each button's steps are stored as JSON. Starter Windows and Mac screens are created on first launch.
 - Edit mode: add, delete, reorder and edit buttons. Each button has a short label (about 12 chars) and an optional color. The step editor has text fields plus a chord picker.
 - Auto-reconnects to the bonded macropad.
 
+## Status LED
+The onboard WS2812 shows the link state at low brightness: off, blinking blue, amber,
+green or cyan (details in `firmware/README.md`).
+
+## Backup
+The app's ••• menu has Export Backup and Import Backup. A backup is a readable JSON
+file (`format: "bt-macropad-backup"`, `version: 1`) with screens, buttons and steps.
+Steps look like `{"type":"text","text":"…"}` or
+`{"type":"key","modifiers":["ctrl"],"usage":6}`. Import validates the whole file
+first, then either adds its screens to the existing ones or replaces them all.
+
 ## Open questions
 - Should the screen's platform tag also be switchable globally (one tap: "I'm on the Mac now")?
-- Should the device indicate connection status (onboard RGB LED)?
 - Should the phone also send a "type speed" setting?

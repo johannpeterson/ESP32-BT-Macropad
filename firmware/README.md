@@ -6,7 +6,8 @@ pio run -e esp32s3 -t upload   # flash over the board's native "USB" port
 pio device monitor             # serial log
 pio test -e native             # protocol unit tests, run on your computer
 ```
-If upload can't find the board, hold BOOT, tap RESET, release BOOT, and retry.
+Upload reboots the board into its bootloader over native USB (the "1200 bps touch").
+If that fails, hold BOOT, tap RESET, release BOOT, and retry.
 
 Before real use, change `kPairingPasskey` in `include/config.h`.
 
@@ -14,6 +15,18 @@ Before real use, change `kPairingPasskey` in `include/config.h`.
 - `src/main.cpp`: USB keyboard, BLE service, pairing gate, BOOT-button bond reset.
 - `lib/macro_protocol/`: framing, payload validation and the US keymap. It has no Arduino dependencies.
 - `include/config.h`: name, passkey, UUIDs and timing.
+
+## Status LED
+The onboard RGB LED glows dimly. Set its brightness and pin in `config.h`. If it stays
+dark, try `kStatusLedPin = 38`, which DevKitC-1 v1.1 boards use.
+
+| LED | Meaning |
+|---|---|
+| off | no phone connected |
+| blinking blue | ready to pair a new phone |
+| amber | phone connected, still pairing or encrypting |
+| green | connected and secured: ready to type |
+| cyan | typing a macro |
 
 ## Pairing
 - With no bonded phone, the first phone to connect can pair using the passkey.

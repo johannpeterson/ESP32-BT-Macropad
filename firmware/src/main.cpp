@@ -29,6 +29,10 @@ std::atomic<bool> jobPending{false};
 
 std::atomic<bool> usbMounted{false};
 
+// BLE link state, for the status LED.
+enum class Link : uint8_t { Idle, Connected, Secured };
+std::atomic<Link> link{Link::Idle};
+
 // Pairing gate. New bonds are accepted only while the window is open.
 uint32_t pairingWindowUntil = 0;
 NimBLEAddress bondsAtConnect[CONFIG_BT_NIMBLE_MAX_BONDS];
@@ -53,6 +57,34 @@ void notifyStatus(const char* fmt, ...) {
 }
 
 // ------------------------------------------------------------------ USB
+
+// ------------------------------------------------------------------ status LED
+//   off           no phone connected
+//   blinking blue ready to pair a new phone (no bonds yet, or after BOOT reset)
+//   amber         phone connected, pairing / encrypting
+//   green         phone connected and secured: ready to type
+//   cyan          typing a macro
+
+void setLed(uint8_t r, uint8_t g, uint8_t b) {
+  static int32_t last = -1;
+  if (kStatusLedPin < 0) return;
+  const int32_t packed = (r << 16) | (g << 8) | b;
+  if (packed == last) return;  // the LED holds its color; only write changes
+  last = packed;
+  neopixelWrite(kStatusLedPin, r, g, b);
+}
+
+void updateLed(bool typing) {
+  constexpr uint8_t B = kLedBrightness;
+  if (typing) return setLed(0, B, B);
+  switch (link.load()) {
+    case Link::Secured: return setLed(0, B, 0);
+    case Link::Connected: return setLed(B, B / 2, 0);
+    case Link::Idle:
+      if (pairingWindowOpen() && (millis() / 500) % 2 == 0) return setLed(0, 0, B);
+      return setLed(0, 0, 0);
+  }
+}
 
 void onUsbEvent(void*, esp_event_base_t base, int32_t id, void*) {
   if (base != ARDUINO_USB_EVENTS) return;
@@ -135,6 +167,7 @@ class MacroCallbacks : public NimBLECharacteristicCallbacks {
 class ServerCallbacks : public NimBLEServerCallbacks {
   void onConnect(NimBLEServer*, NimBLEConnInfo& info) override {
     Serial.printf("connected: %s\n", info.getAddress().toString().c_str());
+    link = Link::Connected;
     // Remember who was bonded before this connection, so a bond created
     // during it can be recognised as new.
     bondsAtConnectCount = NimBLEDevice::getNumBonds();
@@ -145,6 +178,7 @@ class ServerCallbacks : public NimBLEServerCallbacks {
 
   void onDisconnect(NimBLEServer*, NimBLEConnInfo&, int reason) override {
     Serial.printf("disconnected (reason %d)\n", reason);
+    link = Link::Idle;
     NimBLEDevice::startAdvertising();
   }
 
@@ -173,6 +207,7 @@ class ServerCallbacks : public NimBLEServerCallbacks {
       return;
     }
     Serial.printf("secured: %s\n", id.toString().c_str());
+    link = Link::Secured;
   }
 };
 
@@ -258,10 +293,12 @@ void loop() {
   pollBootButton();
 
   if (jobPending) {
+    updateLed(/*typing=*/true);
     typeMacro(jobBuf, jobLen);
     notifyStatus("ok:%u", jobId);
     jobPending = false;
   }
+  updateLed(/*typing=*/false);
 
   delay(5);
 }
