@@ -24,6 +24,14 @@ final class MacroScreen {
   }
 
   var sortedButtons: [MacroButton] { buttons.sorted { $0.order < $1.order } }
+
+  /// Moves screens like `Array.move(fromOffsets:toOffset:)` and renumbers
+  /// `order` to match. `screens` must already be sorted by `order`.
+  static func move(_ screens: [MacroScreen], fromOffsets source: IndexSet, toOffset destination: Int) {
+    var reordered = screens
+    reordered.move(fromOffsets: source, toOffset: destination)
+    for (i, s) in reordered.enumerated() where s.order != i { s.order = i }
+  }
 }
 
 /// One button: a short label and the keystrokes it sends.

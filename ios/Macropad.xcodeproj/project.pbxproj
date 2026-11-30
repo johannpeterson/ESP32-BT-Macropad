@@ -18,6 +18,7 @@
 		65DF0E475F5B4FA67ECA7ACD /* MacropadLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAD8C48E168DA63438610D10 /* MacropadLink.swift */; };
 		7B4F82557B53F5669C6BBC66 /* Platform.swift in Sources */ = {isa = PBXBuildFile; fileRef = 425BC51F6131F5DC809C924A /* Platform.swift */; };
 		85AE002F1D32E1F9553CC7C2 /* Backup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B4A592856FEC4EB4735BA5B /* Backup.swift */; };
+		9E16F7EDD5FFE36B942C9296 /* ReorderScreensView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FDE4B568CC4FC4E87ADE9D9 /* ReorderScreensView.swift */; };
 		A8117032E100E9A5F19D0AFB /* BackupTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5963FE22DC24FCF1E6C3E6E /* BackupTests.swift */; };
 		A8D6FF410BE2772B12492964 /* ScreenSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49FFF5208F80031A4E4875E9 /* ScreenSettingsView.swift */; };
 		AA4134B28491B5A7BB8D7470 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E72B44D06E91C1B2405D354 /* RootView.swift */; };
@@ -48,6 +49,7 @@
 		7E9FFD5A0711408B96C2158F /* KeyCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyCatalog.swift; sourceTree = "<group>"; };
 		80D3EF725A01D670D27AC795 /* MacropadTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = MacropadTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		8E72B44D06E91C1B2405D354 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		8FDE4B568CC4FC4E87ADE9D9 /* ReorderScreensView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReorderScreensView.swift; sourceTree = "<group>"; };
 		9466CC3128EFE47BEDDF158D /* MacroEncoderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacroEncoderTests.swift; sourceTree = "<group>"; };
 		97E8B2BAEEC04ADD97FAC8BE /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
 		AC491C7DCF1959094C815C19 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -96,6 +98,7 @@
 			isa = PBXGroup;
 			children = (
 				CA59C78A1CE24D558F2ABDE7 /* ButtonEditorView.swift */,
+				8FDE4B568CC4FC4E87ADE9D9 /* ReorderScreensView.swift */,
 				8E72B44D06E91C1B2405D354 /* RootView.swift */,
 				574AC0C806E0543B2DA63389 /* ScreenPage.swift */,
 				49FFF5208F80031A4E4875E9 /* ScreenSettingsView.swift */,
@@ -253,6 +256,7 @@
 				65DF0E475F5B4FA67ECA7ACD /* MacropadLink.swift in Sources */,
 				CF212F0DAB98544B8D7C8765 /* Models.swift in Sources */,
 				7B4F82557B53F5669C6BBC66 /* Platform.swift in Sources */,
+				9E16F7EDD5FFE36B942C9296 /* ReorderScreensView.swift in Sources */,
 				AA4134B28491B5A7BB8D7470 /* RootView.swift in Sources */,
 				3E82FA4AC63855B84CACA777 /* ScreenPage.swift in Sources */,
 				A8D6FF410BE2772B12492964 /* ScreenSettingsView.swift in Sources */,

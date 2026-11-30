@@ -12,6 +12,7 @@ struct RootView: View {
   @State private var buttonEditor: ButtonEditorTarget?
   @State private var screenEditor: ScreenEditorTarget?
   @State private var showLog = false
+  @State private var showReorder = false
   @State private var banner: Banner?
   @State private var sendingID: UUID?
   @State private var successCount = 0
@@ -73,6 +74,7 @@ struct RootView: View {
       }
     }
     .sheet(isPresented: $showLog) { LogView() }
+    .sheet(isPresented: $showReorder) { ReorderScreensView() }
     .fileImporter(isPresented: $showImporter, allowedContentTypes: [.json]) { result in
       loadBackup(result)
     }
@@ -124,6 +126,11 @@ struct RootView: View {
         if let screen = currentScreen {
           Button("Screen Settings…", systemImage: "slider.horizontal.3") {
             screenEditor = .existing(screen)
+          }
+        }
+        if screens.count > 1 {
+          Button("Reorder Screens…", systemImage: "arrow.up.arrow.down") {
+            showReorder = true
           }
         }
         Divider()

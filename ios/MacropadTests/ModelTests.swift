@@ -48,6 +48,15 @@ struct ModelTests {
     }
   }
 
+  @Test func movingScreensRenumbersOrder() {
+    let screens = ["A", "B", "C", "D"].enumerated().map {
+      MacroScreen(name: $1, platform: .windows, order: $0)
+    }
+    MacroScreen.move(screens, fromOffsets: [3], toOffset: 0)
+    #expect(screens.sorted { $0.order < $1.order }.map(\.name) == ["D", "A", "B", "C"])
+    #expect(screens.map(\.order) == [1, 2, 3, 0])
+  }
+
   @Test func keyCatalogHasUniqueUsages() {
     let all = KeyCatalog.sections.flatMap(\.keys).map(\.key.usage)
     #expect(Set(all).count == all.count)
